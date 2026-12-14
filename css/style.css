@@ -198,7 +198,12 @@ main {
 
 .hero-icon {
   position:absolute;
-  filter:drop-shadow(0 16px 34px #313b6617);
+  /* box-shadow, not filter:drop-shadow: Safari repaints a filtered element
+     only inside its box when an image finishes decoding, leaving a lighter
+     square around each icon until the next full repaint (a scroll).
+     26% matches the corners of the icon artwork. */
+  border-radius:26%;
+  box-shadow:0 16px 34px #313b6617;
 }
 
 .hero-icon img {
