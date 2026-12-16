@@ -14,12 +14,12 @@
     // Unknown paths get 404.html with a 404 status.
     "not_found_handling": "404-page"
   },
-  // Production domains go here at cutover (README › Hosting), not before: a hostname that
-  // still has other DNS records fails the deploy.
-  // "routes": [
-  //   { "pattern": "shayesapps.com", "custom_domain": true },
-  //   { "pattern": "www.shayesapps.com", "custom_domain": true }
-  // ],
+  // Production domains. Cloudflare manages their DNS records and certificates.
+  // A hostname that still has other DNS records fails the deploy.
+  "routes": [
+    { "pattern": "shayesapps.com", "custom_domain": true },
+    { "pattern": "www.shayesapps.com", "custom_domain": true }
+  ],
   // workers.dev URLs, for checking a deploy. _headers marks them noindex.
   "workers_dev": true,
   "preview_urls": true,
