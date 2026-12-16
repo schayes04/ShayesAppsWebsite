@@ -361,6 +361,22 @@ main {
 
 .social-links a {
   color:var(--muted);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  margin:-11px;
+  border-radius:50%;
+  transition:color .15s;
+}
+
+.social-links a:hover {
+  color:var(--ink);
+}
+
+.social-links svg {
+  display:block;
 }
 
 .footer-bottom {
