@@ -1,6 +1,6 @@
 # shayesapps.com
 
-The website for Shayes Apps LLC: plain HTML and one stylesheet, with no build step.
+The website for Shayes Apps: plain HTML and one stylesheet, with no build step.
 
 ## Hosting
 
