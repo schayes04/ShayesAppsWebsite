@@ -12,16 +12,16 @@ Worker is connected to this repository with Workers Builds:
   branches get a preview URL on workers.dev.
 - `wrangler.jsonc` serves the repo root, so `/apps` serves `apps.html` (and `/apps.html`
   redirects to `/apps`), and unknown paths get `404.html` with a 404 status.
-  `.assetsignore` keeps repo-only files such as `wrangler.jsonc`, `README.md`, `LICENSE`
-  and `CNAME` off the site. Add any new repo-only file there.
+  `.assetsignore` keeps repo-only files such as `wrangler.jsonc`, `README.md` and
+  `LICENSE` off the site. Add any new repo-only file there.
 - `_headers` sets security headers, cache lifetimes, and `noindex` on workers.dev.
 - `_redirects` holds the 301s for retired URLs. The app deep-link pages (`/countdowns`,
   `/birthdays` and the rest) are ordinary pages that open the app, not redirects.
 - Both custom domains go in `wrangler.jsonc` `routes`, and Cloudflare manages their DNS
-  records and certificates. A hostname that still has other DNS records fails the deploy,
-  so when moving the domains from GitHub Pages, delete the GitHub A records and the `www`
-  CNAME just before the deploy that adds them. Leave the iCloud Mail, Google, Apple and
-  Bluesky records alone. The `www` to root redirect is a zone Redirect Rule.
+  records and certificates. A hostname that still has other DNS records fails the deploy.
+  The zone's iCloud Mail, Google, Apple and Bluesky records are separate; leave them alone.
+  The `www` to root redirect is a zone Redirect Rule. (The site moved here from GitHub
+  Pages in December 2026; Pages is turned off for this repo.)
 
 To check the site locally the way Cloudflare serves it, with the headers, redirects and
 404 page, run `npx wrangler dev` (http://localhost:8787).
