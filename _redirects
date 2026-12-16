@@ -1,0 +1,8 @@
+# Redirects (https://developers.cloudflare.com/workers/static-assets/redirects/)
+# www -> apex is a zone Redirect Rule, since _redirects can't match hostnames.
+# The app deep-link pages (/countdowns, /birthdays, /house-manager, /pawsdogcare,
+# /progress, /recurrence, /week-ahead) are served as pages, not redirects: leave them alone.
+/index.html     /  301
+# /services was a meta-refresh page (services.html) to the home page.
+/services       /  301
+/services.html  /  301

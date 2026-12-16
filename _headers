@@ -1,0 +1,36 @@
+# Response headers on Cloudflare (https://developers.cloudflare.com/workers/static-assets/headers/).
+# Don't let two rules set the same header: Cloudflare joins the values with a comma,
+# which breaks Cache-Control. HTML pages get no Cache-Control rule, so browsers always
+# check for a fresh copy.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# Keep the workers.dev copies (production and previews) out of search.
+https://:name.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
+
+# App icons and the logo are replaced in place, so browsers keep them for a day,
+# then for up to a week reuse them while refreshing in the background.
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# The stylesheet isn't fingerprinted and must match the HTML that loads it,
+# so it keeps the 10-minute lifetime it had on GitHub Pages.
+/css/*
+  Cache-Control: public, max-age=600
+
+/favicon.ico
+  Cache-Control: public, max-age=604800
+/favicon.svg
+  Cache-Control: public, max-age=604800
+/apple-touch-icon-*
+  Cache-Control: public, max-age=604800
+
+# Ad networks read this file (IAB app-ads.txt), so it stays plain text at this exact path.
+/app-ads.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600

@@ -1,0 +1,28 @@
+// Cloudflare Workers config for shayesapps.com, set up like recurrence-app.com,
+// progresstracker-app.com and countdowns-app.com. The site is static assets only: no
+// Worker script runs. There's no build step, so Cloudflare serves the repo root, and
+// .assetsignore keeps repo-only files (this one, README, LICENSE, CNAME) off the site.
+// Workers Builds runs `npx wrangler deploy` on pushes to main. See README › Hosting.
+// _headers and _redirects apply as they do on the other sites.
+{
+  "name": "shayesapps-web",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": ".",
+    // /apps serves apps.html, as on GitHub Pages; /apps.html redirects to /apps.
+    "html_handling": "auto-trailing-slash",
+    // Unknown paths get 404.html with a 404 status.
+    "not_found_handling": "404-page"
+  },
+  // Production domains go here at cutover (README › Hosting), not before: a hostname that
+  // still has other DNS records fails the deploy.
+  // "routes": [
+  //   { "pattern": "shayesapps.com", "custom_domain": true },
+  //   { "pattern": "www.shayesapps.com", "custom_domain": true }
+  // ],
+  // workers.dev URLs, for checking a deploy. _headers marks them noindex.
+  "workers_dev": true,
+  "preview_urls": true,
+  // Settings for branch previews. This static site needs nothing beyond the assets.
+  "previews": {}
+}

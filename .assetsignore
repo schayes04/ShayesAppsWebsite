@@ -1,0 +1,12 @@
+# Files in the repo that aren't part of the website (gitignore syntax).
+# Cloudflare serves everything else in the repo root.
+.git
+.gitignore
+.assetsignore
+.wrangler
+node_modules
+.DS_Store
+wrangler.jsonc
+README.md
+LICENSE
+CNAME
